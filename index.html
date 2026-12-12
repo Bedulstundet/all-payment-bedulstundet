@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ALL PAYMENT • BEDUL STUNDET [OFFICIAL]</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Orbitron, Rajdhani & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        cyber: ['Orbitron', 'sans-serif'],
+                        tech: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        void: '#030306',
+                        abyss: '#0a0a12',
+                        blood: '#ff123d',
+                        hellfire: '#ff5500',
+                        voidpurple: '#9333ea',
+                        neocyan: '#00f0ff',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* =========================================================
+           HERO VIDEO LOGO & CYBER SQUARE HUD ANIMATIONS
+           ========================================================= */
+        @keyframes beastPulse {
+            0%, 100% {
+                box-shadow: 0 0 28px rgba(255, 18, 61, 0.65),
+                            0 0 55px rgba(147, 51, 234, 0.45),
+                            inset 0 0 20px rgba(255, 18, 61, 0.35);
+            }
+            50% {
+                box-shadow: 0 0 38px rgba(147, 51, 234, 0.85),
+                            0 0 70px rgba(255, 18, 61, 0.65),
+                            0 0 20px rgba(0, 240, 255, 0.55),
+                            inset 0 0 25px rgba(0, 240, 255, 0.3);
+            }
+        }
+
+        @keyframes auraRotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.06); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+        }
+
+        .beast-container {
+            perspective: 1100px;
+        }
+
+        .beast-tilt-card {
+            transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: transform;
+        }
+
+        .beast-frame {
+            animation: beastPulse 3.5s ease-in-out infinite;
+        }
+
+        .square-aura-spin {
+            animation: auraRotate 16s linear infinite;
+        }
+
+        /* =========================================================
+           CYBER-HORROR GLITCH TITLE & BACKGROUND LAYERS
+           ========================================================= */
+        .horror-vignette {
+            background-color: #030306;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(255, 18, 61, 0.16), transparent 55%),
+                radial-gradient(circle at 15% 35%, rgba(147, 51, 234, 0.14), transparent 50%),
+                radial-gradient(circle at 85% 65%, rgba(0, 240, 255, 0.08), transparent 45%);
+        }
+
+        .cyber-floor {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.15));
+        }
+
+        .cyber-glitch {
+            position: relative;
+            text-shadow: 0 0 20px rgba(255, 18, 61, 0.65), 0 0 42px rgba(147, 51, 234, 0.45);
+        }
+
+        .cyber-glitch::before,
+        .cyber-glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.85;
+        }
+
+        .cyber-glitch::before {
+            color: #00f0ff;
+            z-index: -1;
+            animation: glitchSlice1 3.6s infinite linear alternate-reverse;
+        }
+
+        .cyber-glitch::after {
+            color: #ff123d;
+            z-index: -2;
+            animation: glitchSlice2 2.8s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitchSlice1 {
+            0%, 90%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            92% { clip-path: inset(15% 0 60% 0); transform: translate(-4px, 1px); }
+            94% { clip-path: inset(65% 0 10% 0); transform: translate(4px, -1px); }
+            96% { clip-path: inset(30% 0 40% 0); transform: translate(-2px, 2px); }
+        }
+
+        @keyframes glitchSlice2 {
+            0%, 88%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            91% { clip-path: inset(55% 0 20% 0); transform: translate(4px, -2px); }
+            93% { clip-path: inset(10% 0 70% 0); transform: translate(-4px, 1px); }
+            97% { clip-path: inset(40% 0 35% 0); transform: translate(3px, 1px); }
+        }
+
+        /* =========================================================
+           AAA GLASSMORPHISM, HAZARD WARNING & QRIS SCANNER
+           ========================================================= */
+        .aaa-panel {
+            background: linear-gradient(160deg, rgba(16, 16, 28, 0.88) 0%, rgba(7, 7, 13, 0.95) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        @keyframes warningBorderPulse {
+            0%, 100% {
+                border-color: rgba(255, 18, 61, 0.7);
+                box-shadow: 0 0 25px rgba(255, 18, 61, 0.22), inset 0 0 25px rgba(255, 18, 61, 0.08);
+            }
+            50% {
+                border-color: rgba(255, 85, 0, 0.95);
+                box-shadow: 0 0 38px rgba(255, 85, 0, 0.38), inset 0 0 30px rgba(255, 18, 61, 0.16);
+            }
+        }
+
+        .warning-hazard-box {
+            background: linear-gradient(135deg, rgba(45, 6, 15, 0.92) 0%, rgba(25, 8, 12, 0.96) 60%, rgba(42, 16, 5, 0.92) 100%);
+            border: 1.5px solid rgba(255, 18, 61, 0.75);
+            animation: warningBorderPulse 2.8s infinite ease-in-out;
+        }
+
+        .hazard-stripes {
+            background: repeating-linear-gradient(
+                -45deg,
+                #ff123d,
+                #ff123d 10px,
+                #180408 10px,
+                #180408 20px
+            );
+        }
+
+        @keyframes laserSweep {
+            0% { top: 4%; opacity: 0.4; }
+            50% { top: 94%; opacity: 1; }
+            100% { top: 4%; opacity: 0.4; }
+        }
+
+        .qris-scanner-beam {
+            position: absolute;
+            left: 4%;
+            right: 4%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff123d, #00f0ff, #ff123d, transparent);
+            box-shadow: 0 0 14px #ff123d, 0 0 24px #00f0ff;
+            animation: laserSweep 2.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .tab-btn.active-tab {
+            background: linear-gradient(135deg, rgba(255, 18, 61, 0.26), rgba(147, 51, 234, 0.32));
+            border-color: #ff123d;
+            color: #ffffff;
+            box-shadow: 0 0 22px rgba(255, 18, 61, 0.35);
+        }
+
+        .card-highlight-qris {
+            border-color: rgba(255, 18, 61, 0.8) !important;
+            box-shadow: 0 0 38px rgba(255, 18, 61, 0.25) !important;
+        }
+
+        .card-highlight-dana1 {
+            border-color: rgba(0, 240, 255, 0.8) !important;
+            box-shadow: 0 0 38px rgba(0, 240, 255, 0.22) !important;
+        }
+
+        .card-highlight-dana2 {
+            border-color: rgba(147, 51, 234, 0.85) !important;
+            box-shadow: 0 0 38px rgba(147, 51, 234, 0.28) !important;
+        }
+
+        /* =========================================================
+           EQUALIZER & QUOTE TRANSMISSION ANIMATIONS
+           ========================================================= */
+        @keyframes eqDance {
+            0%, 100% { height: 22%; }
+            50% { height: 100%; }
+        }
+
+        .eq-bar {
+            width: 3px;
+            border-radius: 99px;
+            background: linear-gradient(to top, #ff123d, #00f0ff);
+            height: 22%;
+            transition: height 0.2s ease;
+        }
+
+        .eq-playing .eq-bar:nth-child(1) { animation: eqDance 0.55s ease-in-out infinite; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqDance 0.4s ease-in-out infinite 0.12s; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqDance 0.65s ease-in-out infinite 0.24s; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqDance 0.48s ease-in-out infinite 0.08s; }
+
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+
+        .quote-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), rgba(0, 240, 255, 0.08), transparent);
+            animation: shimmerSweep 4.5s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #030306; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(#ff123d, #9333ea); border-radius: 99px; }
+    </style>
+</head>
+<body class="min-h-screen relative horror-vignette text-white selection:bg-blood selection:text-white">
+
+    <!-- Background Music Audio -->
+    <audio id="bgmAudio" src="https://files.catbox.moe/1us8pu.mp3" loop preload="auto" playsinline></audio>
+
+    <!-- Canvas Partikel Bara Api, Abu Gelap & Kilatan Petir -->
+    <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Lapisan Grid Cyber -->
+    <div class="fixed inset-0 cyber-floor pointer-events-none z-0"></div>
+
+    <!-- Main Wrapper -->
+    <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-3.5 pb-14">
+
+        <!-- STICKY TOP HUD HEADER (STATUS + BGM CONTROLLER + SFX TOGGLE) -->
+        <header class="sticky top-2.5 z-40 aaa-panel rounded-2xl px-3 sm:px-4 py-2.5 mb-5 flex flex-wrap items-center justify-between gap-2 border-white/15 shadow-[0_12px_35px_rgba(0,0,0,0.85)]">
+            <div class="flex items-center gap-2">
+                <div class="relative flex h-2.5 w-2.5 shrink-0">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-cyber text-[10px] sm:text-xs font-extrabold tracking-widest uppercase text-gray-100 leading-none">
+                        BEDUL STUNDET
+                    </span>
+                    <span class="text-[9px] font-tech font-bold tracking-wider uppercase text-emerald-400 mt-0.5">
+                        GATEWAY ONLINE
+                    </span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Kontrol Musik BGM -->
+                <button
+                    id="bgmToggleBtn"
+                    onclick="toggleBgm()"
+                    class="flex items-center gap-2 text-[11px] sm:text-xs font-tech font-bold uppercase px-3 py-1.5 rounded-xl bg-gradient-to-r from-blood/25 to-voidpurple/30 hover:from-blood/40 hover:to-voidpurple/45 border border-blood/50 text-white shadow-[0_0_15px_rgba(255,18,61,0.28)] transition-all cursor-pointer active:scale-95"
+                    title="Putar / Jeda Musik Latar"
+                >
+                    <div id="eqVisualizer" class="flex items-end gap-[2px] h-3.5 w-3.5 justify-center">
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                    </div>
+                    <span class="hidden sm:inline text-[10px] font-cyber text-gray-300 tracking-wider">BGM //</span>
+                    <span id="bgmLabel" class="font-cyber text-[10px] sm:text-[11px] tracking-wider text-gray-400">MUSIK OFF</span>
+                </button>
+
+                <!-- Tombol Toggle Suara FX -->
+                <button
+                    id="soundToggleBtn"
+                    onclick="toggleSound()"
+                    class="flex items-center gap-1.5 text-[11px] sm:text-xs font-tech font-bold uppercase px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-gray-300 transition-all cursor-pointer active:scale-95"
+                    title="Aktifkan/Matikan Efek Suara Cyber"
+                >
+                    <i id="soundIcon" class="fa-solid fa-volume-high text-neocyan"></i>
+                    <span id="soundLabel" class="font-cyber text-[10px] sm:text-[11px]">FX ON</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- HERO SECTION: ANIMATED VIDEO LOGO & GLITCH TITLE -->
+        <section class="text-center mb-6">
+            <!-- Wadah Video Logo Kotak Cyber Futuristik dengan Efek 3D Tilt -->
+            <div
+                id="mascotStage"
+                class="beast-container relative w-64 h-64 sm:w-80 sm:h-80 mx-auto mb-4 flex items-center justify-center cursor-pointer select-none"
+            >
+                <!-- Aura Cahaya Berputar di Belakang Kotak -->
+                <div class="square-aura-spin absolute top-1/2 left-1/2 w-[88%] h-[88%] rounded-3xl bg-gradient-to-tr from-blood/45 via-voidpurple/40 to-neocyan/35 blur-2xl pointer-events-none"></div>
+
+                <!-- Bingkai Kotak Cyber HUD Luar (Corner Brackets) -->
+                <div class="absolute inset-1.5 sm:inset-2 pointer-events-none">
+                    <span class="absolute top-0 left-0 w-7 h-7 border-t-[3px] border-l-[3px] border-blood rounded-tl-xl shadow-[0_0_12px_#ff123d]"></span>
+                    <span class="absolute top-0 right-0 w-7 h-7 border-t-[3px] border-r-[3px] border-neocyan rounded-tr-xl shadow-[0_0_12px_#00f0ff]"></span>
+                    <span class="absolute bottom-0 left-0 w-7 h-7 border-b-[3px] border-l-[3px] border-voidpurple rounded-bl-xl shadow-[0_0_12px_#9333ea]"></span>
+                    <span class="absolute bottom-0 right-0 w-7 h-7 border-b-[3px] border-r-[3px] border-blood rounded-br-xl shadow-[0_0_12px_#ff123d]"></span>
+                </div>
+
+                <!-- Bingkai Kotak Video Logo Glowing Cyber -->
+                <div id="mascotTiltCard" class="beast-tilt-card relative z-10 w-[86%] h-[86%] rounded-2xl p-[3px] bg-gradient-to-tr from-blood via-voidpurple to-neocyan beast-frame">
+                    <div class="w-full h-full rounded-[14px] bg-[#030306] overflow-hidden relative flex items-center justify-center">
+                        <!-- VIDEO LOGO UTAMA -->
+                        <video
+                            id="heroLogoVideo"
+                            src="https://files.catbox.moe/px20wl.mp4"
+                            autoplay
+                            loop
+                            muted
+                            playsinline
+                            preload="auto"
+                            onerror="handleVideoFallback()"
+                            class="w-full h-full object-contain rounded-xl"
+                        ></video>
+
+                        <!-- Badge Status Sudut Atas Kotak -->
+                        <div class="absolute top-2 left-2.5 flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-black/75 border border-white/10 backdrop-blur-sm pointer-events-none">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blood animate-pulse"></span>
+                            <span class="font-cyber text-[8px] tracking-widest text-gray-300 uppercase">OFFICIAL</span>
+                        </div>
+
+                        <!-- Fallback jika video gagal dimuat -->
+                        <div id="videoFallbackBox" class="hidden absolute inset-0 flex-col items-center justify-center bg-void text-center p-4">
+                            <img src="https://files.catbox.moe/cwo418.jpeg" alt="Bedul Stundet" onerror="this.style.display='none'" class="w-24 h-24 object-contain rounded-lg mb-1.5">
+                            <span class="font-cyber text-xs font-black text-white tracking-wider">BEDUL STUNDET</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blood/15 border border-blood/45 text-blood text-[11px] font-cyber font-bold tracking-widest uppercase mb-2 shadow-[0_0_15px_rgba(255,18,61,0.25)]">
+                <i class="fa-solid fa-skull"></i>
+                <span>ALL PAYMENT &bull; VERIFIED MERCHANT</span>
+                <i class="fa-solid fa-bolt text-neocyan"></i>
+            </div>
+
+            <!-- Judul Glitch Cyber-Horror -->
+            <h1
+                data-text="ALL PAYMENT"
+                class="cyber-glitch font-cyber text-2xl sm:text-4xl font-black tracking-wider text-white uppercase leading-tight"
+            >
+                ALL PAYMENT
+            </h1>
+            <h2
+                data-text="BEDUL STUNDET"
+                class="cyber-glitch font-cyber text-2xl sm:text-4xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blood via-purple-400 to-neocyan uppercase leading-tight mt-0.5"
+            >
+                BEDUL STUNDET
+            </h2>
+
+            <p class="text-gray-400 text-xs sm:text-sm max-w-md mx-auto mt-2.5 leading-relaxed">
+                Portal pembayaran resmi multi-channel. Pilih metode transfer di bawah, lalu salin format konfirmasi beserta bukti transaksi.
+            </p>
+        </section>
+
+        <!-- BADASS CYBER QUOTE BANNER ("VS VS IN") -->
+        <section class="mb-6">
+            <div class="quote-shimmer relative overflow-hidden rounded-3xl p-[1.5px] bg-gradient-to-r from-blood via-voidpurple to-neocyan shadow-[0_0_32px_rgba(255,18,61,0.28)]">
+                <div class="relative rounded-[22.5px] bg-gradient-to-br from-[#0e0714]/95 via-[#090912]/95 to-[#16060d]/95 backdrop-blur-xl px-5 py-4 sm:px-7 sm:py-5">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-blood/20 border border-blood/45 font-cyber text-[9px] sm:text-[10px] font-bold tracking-widest text-blood uppercase">
+                            <i class="fa-solid fa-fire-flame-curved"></i> [ STATUS // MENTAL BAJA ]
+                        </span>
+                        <span class="font-mono text-[10px] text-purple-300/75 tracking-widest uppercase">
+                            TRANSMISSION // 01
+                        </span>
+                    </div>
+
+                    <div class="relative pl-3.5" style="border-left: 3px solid #ff123d;">
+                        <p class="font-tech sm:font-cyber text-lg sm:text-2xl font-extrabold tracking-wide text-white leading-snug drop-shadow-[0_0_14px_rgba(255,18,61,0.55)]">
+                            &ldquo
