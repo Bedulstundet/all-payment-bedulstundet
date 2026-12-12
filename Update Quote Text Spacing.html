@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ALL PAYMENT • BEDUL STUNDET [OFFICIAL]</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Orbitron, Rajdhani & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        cyber: ['Orbitron', 'sans-serif'],
+                        tech: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        void: '#030306',
+                        abyss: '#0a0a12',
+                        blood: '#ff123d',
+                        hellfire: '#ff5500',
+                        voidpurple: '#9333ea',
+                        neocyan: '#00f0ff',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           HERO VIDEO LOGO & CYBER SQUARE HUD ANIMATIONS
+           ========================================================= */
+        @keyframes beastPulse {
+            0%, 100% {
+                box-shadow: 0 0 28px rgba(255, 18, 61, 0.65),
+                            0 0 55px rgba(147, 51, 234, 0.45),
+                            inset 0 0 20px rgba(255, 18, 61, 0.35);
+            }
+            50% {
+                box-shadow: 0 0 38px rgba(147, 51, 234, 0.85),
+                            0 0 70px rgba(255, 18, 61, 0.65),
+                            0 0 20px rgba(0, 240, 255, 0.55),
+                            inset 0 0 25px rgba(0, 240, 255, 0.3);
+            }
+        }
+
+        @keyframes auraRotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.06); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+        }
+
+        .beast-container {
+            perspective: 1100px;
+        }
+
+        .beast-tilt-card {
+            transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: transform;
+        }
+
+        .beast-frame {
+            animation: beastPulse 3.5s ease-in-out infinite;
+        }
+
+        .square-aura-spin {
+            animation: auraRotate 16s linear infinite;
+        }
+
+        /* =========================================================
+           CYBER-HORROR GLITCH TITLE
+           ========================================================= */
+        .cyber-glitch {
+            position: relative;
+            text-shadow: 0 0 20px rgba(255, 18, 61, 0.65), 0 0 42px rgba(147, 51, 234, 0.45);
+        }
+
+        .cyber-glitch::before,
+        .cyber-glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.85;
+        }
+
+        .cyber-glitch::before {
+            color: #00f0ff;
+            z-index: -1;
+            animation: glitchSlice1 3.6s infinite linear alternate-reverse;
+        }
+
+        .cyber-glitch::after {
+            color: #ff123d;
+            z-index: -2;
+            animation: glitchSlice2 2.8s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitchSlice1 {
+            0%, 90%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            92% { clip-path: inset(15% 0 60% 0); transform: translate(-4px, 1px); }
+            94% { clip-path: inset(65% 0 10% 0); transform: translate(4px, -1px); }
+            96% { clip-path: inset(30% 0 40% 0); transform: translate(-2px, 2px); }
+        }
+
+        @keyframes glitchSlice2 {
+            0%, 88%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            91% { clip-path: inset(55% 0 20% 0); transform: translate(4px, -2px); }
+            93% { clip-path: inset(10% 0 70% 0); transform: translate(-4px, 1px); }
+            97% { clip-path: inset(40% 0 35% 0); transform: translate(3px, 1px); }
+        }
+
+        /* =========================================================
+           AAA GLASSMORPHISM, HAZARD WARNING & QRIS SCANNER
+           ========================================================= */
+        .aaa-panel {
+            background: linear-gradient(160deg, rgba(16, 16, 28, 0.88) 0%, rgba(7, 7, 13, 0.95) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        @keyframes warningBorderPulse {
+            0%, 100% {
+                border-color: rgba(255, 18, 61, 0.7);
+                box-shadow: 0 0 25px rgba(255, 18, 61, 0.22), inset 0 0 25px rgba(255, 18, 61, 0.08);
+            }
+            50% {
+                border-color: rgba(255, 85, 0, 0.95);
+                box-shadow: 0 0 38px rgba(255, 85, 0, 0.38), inset 0 0 30px rgba(255, 18, 61, 0.16);
+            }
+        }
+
+        .warning-hazard-box {
+            background: linear-gradient(135deg, rgba(45, 6, 15, 0.92) 0%, rgba(25, 8, 12, 0.96) 60%, rgba(42, 16, 5, 0.92) 100%);
+            border: 1.5px solid rgba(255, 18, 61, 0.75);
+            animation: warningBorderPulse 2.8s infinite ease-in-out;
+        }
+
+        .hazard-stripes {
+            background: repeating-linear-gradient(
+                -45deg,
+                #ff123d,
+                #ff123d 10px,
+                #180408 10px,
+                #180408 20px
+            );
+        }
+
+        @keyframes laserSweep {
+            0% { top: 4%; opacity: 0.4; }
+            50% { top: 94%; opacity: 1; }
+            100% { top: 4%; opacity: 0.4; }
+        }
+
+        .qris-scanner-beam {
+            position: absolute;
+            left: 4%;
+            right: 4%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff123d, #00f0ff, #ff123d, transparent);
+            box-shadow: 0 0 14px #ff123d, 0 0 24px #00f0ff;
+            animation: laserSweep 2.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .tab-btn.active-tab {
+            background: linear-gradient(135deg, rgba(255, 18, 61, 0.26), rgba(147, 51, 234, 0.32));
+            border-color: #ff123d;
+            color: #ffffff;
+            box-shadow: 0 0 22px rgba(255, 18, 61, 0.35);
+        }
+
+        .card-highlight-qris {
+            border-color: rgba(255, 18, 61, 0.8) !important;
+            box-shadow: 0 0 38px rgba(255, 18, 61, 0.25) !important;
+        }
+        .card-highlight-dana1 {
+            border-color: rgba(0, 240, 255, 0.8) !important;
+            box-shadow: 0 0 38px rgba(0, 240, 255, 0.22) !important;
+        }
+        .card-highlight-dana2 {
+            border-color: rgba(147, 51, 234, 0.85) !important;
+            box-shadow: 0 0 38px rgba(147, 51, 234, 0.28) !important;
+        }
+
+        /* =========================================================
+           EQUALIZER & QUOTE TRANSMISSION ANIMATIONS
+           ========================================================= */
+        @keyframes eqDance {
+            0%, 100% { height: 22%; }
+            50% { height: 100%; }
+        }
+
+        .eq-bar {
+            width: 3px;
+            border-radius: 99px;
+            background: linear-gradient(to top, #ff123d, #00f0ff);
+            height: 22%;
+            transition: height 0.2s ease;
+        }
+
+        .eq-playing .eq-bar:nth-child(1) { animation: eqDance 0.55s ease-in-out infinite; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqDance 0.4s ease-in-out infinite 0.12s; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqDance 0.65s ease-in-out infinite 0.24s; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqDance 0.48s ease-in-out infinite 0.08s; }
+
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+
+        .quote-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), rgba(0, 240, 255, 0.08), transparent);
+            animation: shimmerSweep 4.5s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #030306; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(#ff123d, #9333ea); border-radius: 99px; }
+    </style>
+</head>
+<body class="min-h-screen relative horror-vignette selection:bg-blood selection:text-white">
+
+    <!-- Background Music Audio (Tanpa crossorigin agar bebas hambatan CORS Catbox) -->
+    <audio id="bgmAudio" src="https://files.catbox.moe/1us8pu.mp3" loop preload="auto" playsinline></audio>
+
+    <!-- Canvas Partikel Bara Api, Abu Gelap & Kilatan Petir -->
+    <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Lapisan Grid Cyber -->
+    <div class="fixed inset-0 cyber-floor pointer-events-none z-0"></div>
+
+    <!-- Main Wrapper -->
+    <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-3.5 pb-14">
+
+        <!-- STICKY TOP HUD HEADER (STATUS + BGM CONTROLLER + SFX TOGGLE) -->
+        <header class="sticky top-2.5 z-40 aaa-panel rounded-2xl px-3 sm:px-4 py-2.5 mb-5 flex flex-wrap items-center justify-between gap-2 border-white/15 shadow-[0_12px_35px_rgba(0,0,0,0.85)]">
+            <div class="flex items-center gap-2">
+                <div class="relative flex h-2.5 w-2.5 shrink-0">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-cyber text-[10px] sm:text-xs font-extrabold tracking-widest uppercase text-gray-100 leading-none">
+                        BEDUL STUNDET
+                    </span>
+                    <span class="text-[9px] font-tech font-bold tracking-wider uppercase text-emerald-400 mt-0.5">
+                        GATEWAY ONLINE
+                    </span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Kontrol Musik BGM -->
+                <button
+                    id="bgmToggleBtn"
+                    onclick="toggleBgm()"
+                    class="flex items-center gap-2 text-[11px] sm:text-xs font-tech font-bold uppercase px-3 py-1.5 rounded-xl bg-gradient-to-r from-blood/25 to-voidpurple/30 hover:from-blood/40 hover:to-voidpurple/45 border border-blood/50 text-white shadow-[0_0_15px_rgba(255,18,61,0.28)] transition-all cursor-pointer active:scale-95"
+                    title="Putar / Jeda Musik Latar"
+                >
+                    <div id="eqVisualizer" class="flex items-end gap-[2px] h-3.5 w-3.5 justify-center">
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                    </div>
+                    <span class="hidden sm:inline text-[10px] font-cyber text-gray-300 tracking-wider">BGM //</span>
+                    <span id="bgmLabel" class="font-cyber text-[10px] sm:text-[11px] tracking-wider text-neocyan">MUSIK OFF</span>
+                </button>
+
+                <!-- Tombol Toggle Suara FX -->
+                <button 
+                    id="soundToggleBtn"
+                    onclick="toggleSound()"
+                    class="flex items-center gap-1.5 text-[11px] sm:text-xs font-tech font-bold uppercase px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-gray-300 transition-all cursor-pointer active:scale-95"
+                    title="Aktifkan/Matikan Efek Suara Cyber"
+                >
+                    <i id="soundIcon" class="fa-solid fa-volume-high text-neocyan"></i>
+                    <span id="soundLabel" class="font-cyber text-[10px] sm:text-[11px]">FX ON</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- HERO SECTION: ANIMATED VIDEO LOGO & GLITCH TITLE -->
+        <section class="text-center mb-6">
+            <!-- Wadah Video Logo Kotak Cyber Futuristik dengan Efek 3D Tilt -->
+            <div 
+                id="mascotStage" 
+                class="beast-container relative w-64 h-64 sm:w-80 sm:h-80 mx-auto mb-4 flex items-center justify-center cursor-pointer select-none"
+            >
+                <!-- Aura Cahaya Berputar di Belakang Kotak -->
+                <div class="square-aura-spin absolute top-1/2 left-1/2 w-[88%] h-[88%] rounded-3xl bg-gradient-to-tr from-blood/45 via-voidpurple/40 to-neocyan/35 blur-2xl pointer-events-none"></div>
+
+                <!-- Bingkai Kotak Cyber HUD Luar (Corner Brackets) -->
+                <div class="absolute inset-1.5 sm:inset-2 pointer-events-none">
+                    <!-- Siku Kiri Atas -->
+                    <span class="absolute top-0 left-0 w-7 h-7 border-t-[3px] border-l-[3px] border-blood rounded-tl-xl shadow-[0_0_12px_#ff123d]"></span>
+                    <!-- Siku Kanan Atas -->
+                    <span class="absolute top-0 right-0 w-7 h-7 border-t-[3px] border-r-[3px] border-neocyan rounded-tr-xl shadow-[0_0_12px_#00f0ff]"></span>
+                    <!-- Siku Kiri Bawah -->
+                    <span class="absolute bottom-0 left-0 w-7 h-7 border-b-[3px] border-l-[3px] border-voidpurple rounded-bl-xl shadow-[0_0_12px_#9333ea]"></span>
+                    <!-- Siku Kanan Bawah -->
+                    <span class="absolute bottom-0 right-0 w-7 h-7 border-b-[3px] border-r-[3px] border-blood rounded-br-xl shadow-[0_0_12px_#ff123d]"></span>
+                </div>
+
+                <!-- Bingkai Kotak Video Logo Glowing Cyber -->
+                <div id="mascotTiltCard" class="beast-tilt-card relative z-10 w-[86%] h-[86%] rounded-2xl p-[3px] bg-gradient-to-tr from-blood via-voidpurple to-neocyan beast-frame">
+                    <div class="w-full h-full rounded-[14px] bg-[#030306] overflow-hidden relative flex items-center justify-center">
+                        <!-- VIDEO LOGO UTAMA (KOTAK PENUH TANPA TERPOTONG) -->
+                        <video 
+                            id="heroLogoVideo"
+                            src="https://files.catbox.moe/px20wl.mp4" 
+                            autoplay 
+                            loop 
+                            muted 
+                            playsinline 
+                            preload="auto"
+                            onerror="handleVideoFallback()"
+                            class="w-full h-full object-contain rounded-xl"
+                        ></video>
+
+                        <!-- Badge Status Sudut Atas Kotak -->
+                        <div class="absolute top-2 left-2.5 flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-black/75 border border-white/10 backdrop-blur-sm pointer-events-none">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blood animate-pulse"></span>
+                            <span class="font-cyber text-[8px] tracking-widest text-gray-300 uppercase">OFFICIAL</span>
+                        </div>
+
+                        <!-- Fallback jika video gagal dimuat -->
+                        <div id="videoFallbackBox" class="hidden absolute inset-0 flex-col items-center justify-center bg-void text-center p-4">
+                            <img src="https://files.catbox.moe/cwo418.jpeg" alt="Bedul Stundet" onerror="this.style.display='none'" class="w-24 h-24 object-contain rounded-lg mb-1.5">
+                            <span class="font-cyber text-xs font-black text-white tracking-wider">BEDUL STUNDET</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blood/15 border border-blood/45 text-blood text-[11px] font-cyber font-bold tracking-widest uppercase mb-2 shadow-[0_0_15px_rgba(255,18,61,0.25)]">
+                <i class="fa-solid fa-skull"></i>
+                <span>ALL PAYMENT &bull; VERIFIED MERCHANT</span>
+                <i class="fa-solid fa-bolt text-neocyan"></i>
+            </div>
+
+            <!-- Judul Glitch Cyber-Horror -->
+            <h1 
+                data-text="ALL PAYMENT" 
+                class="cyber-glitch font-cyber text-2xl sm:text-4xl font-black tracking-wider text-white uppercase leading-tight"
+            >
+                ALL PAYMENT
+            </h1>
+            <h2 
+                data-text="BEDUL STUNDET" 
+                class="cyber-glitch font-cyber text-2xl sm:text-4xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blood via-purple-400 to-neocyan uppercase leading-tight mt-0.5"
+            >
+                BEDUL STUNDET
+            </h2>
+
+            <p class="text-gray-400 text-xs sm:text-sm max-w-md mx-auto mt-2.5 leading-relaxed">
+                Portal pembayaran resmi multi-channel. Pilih metode transfer di bawah, lalu salin format konfirmasi beserta bukti transaksi.
+            </p>
+        </section>
+
+        <!-- BADASS CYBER QUOTE BANNER ("VS VS IN") -->
+        <section class="mb-6">
+            <div class="quote-shimmer relative overflow-hidden rounded-3xl p-[1.5px] bg-gradient-to-r from-blood via-voidpurple to-neocyan shadow-[0_0_32px_rgba(255,18,61,0.28)]">
+                <div class="relative rounded-[22.5px] bg-gradient-to-br from-[#0e0714]/95 via-[#090912]/95 to-[#16060d]/95 backdrop-blur-xl px-5 py-4 sm:px-7 sm:py-5">
+                    <!-- Decorative Corner Dots -->
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-blood/20 border border-blood/45 font-cyber text-[9px] sm:text-[10px] font-bold tracking-widest text-blood uppercase">
+                            <i class="fa-solid fa-fire-flame-curved"></i> [ STATUS // MENTAL BAJA ]
+                        </span>
+                        <span class="font-mono text-[10px] text-purple-300/75 tracking-widest uppercase">
+                            TRANSMISSION // 01
+                        </span>
+                    </div>
+
+                    <div class="relative pl-3.5 border-l-[3px] border-gradient-to-b from-blood to-neocyan" style="border-image: linear-gradient(to bottom, #ff123d, #00f0ff) 1;">
+                        <p class="font-tech sm:font-cyber text-lg sm:text-2xl font-extrabold tracking-wide text-white leading-snug drop-shadow-[0_0_14px_rgba(255,18,61,0.55)]">
+                            &ldquo;mau di vs vs in sama masa lalu nya juga gak goyang😹🤙&rdquo;
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PERINGATAN KERAS & ANTI-PENIPUAN -->
+        <section class="warning-hazard-box rounded-3xl overflow-hidden mb-7 relative">
+            <!-- Strip Hazard Merah-Hitam di Atas -->
+            <div class="h-2 w-full hazard-stripes"></div>
+
+            <div class="p-4 sm:p-6">
+                <div class="flex items-start gap-3.5 sm:gap-4">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-blood to-hellfire flex items-center justify-center shrink-0 text-white text-xl sm:text-2xl shadow-[0_0_20px_rgba(255,18,61,0.6)] animate-pulse">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="font-cyber text-sm sm:text-base font-black text-white tracking-wider uppercase">
+                                PERINGATAN KERAS & ANTI PENIPUAN
+                            </h2>
+                            <span class="text-[10px] font-cyber font-bold px-2 py-0.5 rounded bg-blood text-white uppercase">WAJIB BACA</span>
+                        </div>
+                        
+                        <p class="text-xs sm:text-sm text-gray-200 mt-1.5 leading-relaxed">
+                            Waspada penipuan, cloning, atau pihak tidak bertanggung jawab yang mengatasnamakan admin <strong class="text-amber-400">BEDUL STUNDET</strong>!
+                        </p>
+
+                        <div class="mt-3 space-y-2 text-xs sm:text-[13px] text-gray-200 bg-black/50 p-3.5 rounded-2xl border border-blood/35">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-crosshairs text-hellfire mt-0.5 shrink-0"></i>
+                                <span><strong>PASTIKAN NAMA PENERIMA:</strong> Hanya transfer ke QRIS <strong>"Bedul stundet"</strong> (NMID <code class="text-neocyan font-bold">ID1026606482101</code>) atau DANA resmi (<code class="text-neocyan font-bold">085773065994</code> / <code class="text-purple-300 font-bold">083146990750</code>).</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-ban text-blood mt-0.5 shrink-0"></i>
+                                <span><strong>ANTI BUKTI PALSU:</strong> Jangan pernah mengirim bukti transfer editan / fiktif — pelaku akan langsung di-<strong>BLOKIR PERMANEN & BLACKLIST</strong>!</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-shield-virus text-amber-400 mt-0.5 shrink-0"></i>
+                                <span><strong>KONFIRMASI RESMI:</strong> Setelah transfer berhasil, wajib konfirmasi hanya ke kontak resmi admin <strong class="text-white">Bedul stundet</strong>. Kami tidak bertanggung jawab atas transfer ke luar nomor/QR di halaman ini.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVIGASI TAB FILTER METODE PEMBAYARAN -->
+        <div class="mb-5">
+            <div class="flex items-center justify-between mb-2.5 px-1">
+                <span class="font-cyber text-xs font-bold uppercase tracking-widest text-gray-400">
+                    <i class="fa-solid fa-layer-group text-blood mr-1.5"></i>FILTER METODE PEMBAYARAN
+                </span>
+                <span class="text-[11px] text-gray-500 font-tech uppercase tracking-wider">TAP UNTUK PILIH</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 sm:gap-2 bg-black/75 p-1.5 rounded-2xl border border-white/10">
+                <button 
+                    onclick="filterPayment('all', this)" 
+                    class="tab-btn active-tab py-2.5 px-1.5 sm:px-2 rounded-xl border border-transparent font-cyber text-[9px] sm:text-xs font-bold uppercase tracking-wider text-gray-400 transition-all cursor-pointer"
+                >
+                    SEMUA METODE
+                </button>
+                <button 
+                    onclick="filterPayment('qris', this)" 
+                    class="tab-btn py-2.5 px-1.5 sm:px-2 rounded-xl border border-transparent font-cyber text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400 transition-all cursor-pointer"
+                >
+                    QRIS
+                </button>
+                <button 
+                    onclick="filterPayment('dana1', this)" 
+                    class="tab-btn py-2.5 px-1.5 sm:px-2 rounded-xl border border-transparent font-cyber text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400 transition-all cursor-pointer"
+                >
+                    DANA 1
+                </button>
+                <button 
+                    onclick="filterPayment('dana2', this)" 
+                    class="tab-btn py-2.5 px-1.5 sm:px-2 rounded-xl border border-transparent font-cyber text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400 transition-all cursor-pointer"
+                >
+                    DANA 2
+                </button>
+            </div>
+        </div>
+
+        <!-- KARTU-KARTU METODE PEMBAYARAN -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-7">
+
+            <!-- KARTU QRIS RESMI -->
+            <div id="card-qris" class="payment-card lg:col-span-6 aaa-panel rounded-3xl p-5 sm:p-6 border border-blood/40 hover:border-blood transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -right-12 -top-12 w-40 h-40 bg-blood/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div>
+                    <!-- Header Kartu QRIS -->
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blood to-rose-900 flex items-center justify-center text-white text-lg shadow-[0_0_20px_rgba(255,18,61,0.4)] border border-white/15">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-cyber font-extrabold text-white text-base sm:text-lg tracking-wide">QRIS OFFICIAL</h3>
+                                <p class="text-[11px] text-gray-400 font-medium">All E-Wallet & Mobile Banking</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-cyber font-bold px-2.5 py-1 rounded-lg bg-blood/20 text-blood border border-blood/40">
+                            INSTANT
+                        </span>
+                    </div>
+
+                    <!-- Frame QRIS dengan Laser Scan -->
+                    <div 
+                        onclick="openQrisModal()"
+                        class="relative bg-white rounded-2xl p-3 shadow-[0_0_30px_rgba(255,18,61,0.28)] border-2 border-blood/60 cursor-zoom-in group overflow-hidden mx-auto max-w-[275px]"
+                    >
+                        <!-- Laser Pemindai -->
+                        <div class="qris-scanner-beam z-20"></div>
+
+                        <img 
+                            src="https://files.catbox.moe/cwo418.jpeg" 
+                            alt="QRIS Bedul stundet - NMID ID1026606482101" 
+                            onerror="this.src='https://placehold.co/400x540/ffffff/111111?text=QRIS+BEDUL+STUNDET'"
+                            class="w-full h-auto rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                        >
+
+                        <!-- Overlay Hover -->
+                        <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-2xl">
+                            <span class="bg-black/90 text-white text-xs font-cyber font-bold px-3.5 py-2 rounded-xl border border-blood/60 flex items-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-expand text-blood"></i> ZOOM QRIS
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Info NMID -->
+                    <div class="mt-3.5 bg-black/65 border border-white/10 rounded-2xl p-3 text-center">
+                        <p class="text-xs text-gray-300">Merchant: <strong class="text-white font-bold">Bedul stundet</strong></p>
+                        <p class="text-[11px] font-mono text-gray-400 mt-0.5">NMID: <span class="text-neocyan select-all">ID1026606482101</span></p>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi QRIS -->
+                <div class="grid grid-cols-2 gap-2.5 mt-4">
+                    <button 
+                        onclick="openQrisModal()" 
+                        class="py-3 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-cyber font-bold text-[11px] sm:text-xs tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                    >
+                        <i class="fa-solid fa-magnifying-glass-plus text-neocyan"></i>
+                        <span>ZOOM QRIS</span>
+                    </button>
+                    <button 
+                        onclick="downloadQris()" 
+                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-blood to-rose-600 hover:from-rose-500 hover:to-blood text-white font-cyber font-bold text-[11px] sm:text-xs tracking-wider shadow-[0_0_20px_rgba(255,18,61,0.35)] transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                    >
+                        <i class="fa-solid fa-download"></i>
+                        <span>DOWNLOAD QR</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KOLOM KANAN: DANA 1 & DANA 2 -->
+            <div class="lg:col-span-6 flex flex-col gap-5 justify-between">
+                
+                <!-- KARTU DANA 1 -->
+                <div id="card-dana1" class="payment-card aaa-panel rounded-3xl p-5 sm:p-6 border border-neocyan/35 hover:border-neocyan transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-neocyan/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#118EEA] to-[#005599] flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.35)] border border-neocyan/40">
+                                <span class="font-cyber font-black text-white text-xs tracking-tighter">DANA</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-cyber font-extrabold text-white text-base sm:text-lg">DANA 1</h3>
+                                    <span class="text-[10px] font-cyber font-bold px-2 py-0.5 rounded bg-neocyan/15 text-neocyan border border-neocyan/40">UTAMA</span>
+                                </div>
+                                <p class="text-xs text-gray-400">Transfer E-Wallet / Bank ke DANA</p>
+                            </div>
+                        </div>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" title="Aktif"></span>
+                    </div>
+
+                    <div class="bg-black/75 border border-neocyan/25 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-cyber uppercase tracking-widest text-neocyan/85 block">NOMOR TUJUAN DANA 1</span>
+                            <span class="font-cyber text-xl sm:text-2xl font-black text-white tracking-wider mt-0.5 block select-all">
+                                085773065994
+                            </span>
+                        </div>
+
+                        <button 
+                            id="btnCopyDana1"
+                            onclick="copyNumber('085773065994', 'btnCopyDana1', 'Nomor DANA 1 berhasil disalin!')"
+                            class="px-4 py-3 rounded-xl bg-gradient-to-r from-[#118EEA] to-cyan-500 hover:brightness-110 text-white font-cyber font-bold text-[11px] sm:text-xs tracking-wider shadow-[0_0_18px_rgba(0,240,255,0.3)] transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer active:scale-95"
+                        >
+                            <i class="fa-regular fa-copy"></i>
+                            <span>SALIN NOMOR</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KARTU DANA 2 -->
+                <div id="card-dana2" class="payment-card aaa-panel rounded-3xl p-5 sm:p-6 border border-voidpurple/45 hover:border-purple-400 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-voidpurple/20 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#118EEA] via-indigo-600 to-purple-700 flex items-center justify-center shadow-[0_0_20px_rgba(147,51,234,0.4)] border border-purple-400/40">
+                                <span class="font-cyber font-black text-white text-xs tracking-tighter">DANA</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-cyber font-extrabold text-white text-base sm:text-lg">DANA 2</h3>
+                                    <span class="text-[10px] font-cyber font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/40">CADANGAN</span>
+                                </div>
+                                <p class="text-xs text-gray-400">Alternatif Jika DANA 1 Limit</p>
+                            </div>
+                        </div>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" title="Aktif"></span>
+                    </div>
+
+                    <div class="bg-black/75 border border-purple-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-cyber uppercase tracking-widest text-purple-300/85 block">NOMOR TUJUAN DANA 2</span>
+                            <span class="font-cyber text-xl sm:text-2xl font-black text-white tracking-wider mt-0.5 block select-all">
+                                083146990750
+                            </span>
+                        </div>
+
+                        <button 
+                            id="btnCopyDana2"
+                            onclick="copyNumber('083146990750', 'btnCopyDana2', 'Nomor DANA 2 berhasil disalin!')"
+                            class="px-4 py-3 rounded-xl bg-gradient-to-r from-voidpurple to-indigo-600 hover:brightness-110 text-white font-cyber font-bold text-[11px] sm:text-xs tracking-wider shadow-[0_0_18px_rgba(147,51,234,0.35)] transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer active:scale-95"
+                        >
+                            <i class="fa-regular fa-copy"></i>
+                            <span>SALIN NOMOR</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mini Panduan Keamanan -->
+                <div class="aaa-panel rounded-2xl p-4 border border-white/10 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-400 shrink-0">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        <strong class="text-white">Wajib Screenshot:</strong> Simpan bukti transaksi berhasil yang menampilkan tanggal, jam, dan nomor referensi.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- GENERATOR STRUK / FORMAT KONFIRMASI PEMBAYARAN -->
+        <section class="aaa-panel rounded-3xl p-5 sm:p-6 border border-voidpurple/40 mb-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-neocyan via-voidpurple to-blood"></div>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-voidpurple/30 to-blood/30 border border-purple-400/40 flex items-center justify-center text-neocyan text-lg">
+                    <i class="fa-solid fa-terminal"></i>
+                </div>
+                <div>
+                    <h3 class="font-cyber font-extrabold text-white text-sm sm:text-base tracking-wide uppercase">
+                        GENERATOR FORMAT KONFIRMASI
+                    </h3>
+                    <p class="text-xs text-gray-400">Isi detail pembayaran untuk pratinjau & salin struk konfirmasi</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <div>
+                    <label class="block font-cyber text-[10px] uppercase tracking-wider text-gray-400 mb-1.5">Nama Pengirim</label>
+                    <input 
+                        id="buyerNameInput" 
+                        type="text" 
+                        oninput="updateReceiptPreview()"
+                        placeholder="Masukkan nama akun / pengirim" 
+                        class="w-full bg-black/80 border border-white/15 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white placeholder-gray-600 focus:outline-none focus:border-neocyan transition-colors"
+                    >
+                </div>
+
+                <div>
+                    <label class="block font-cyber text-[10px] uppercase tracking-wider text-gray-400 mb-1.5">Metode Pembayaran</label>
+                    <select 
+                        id="payMethodSelect" 
+                        onchange="updateReceiptPreview()"
+                        class="w-full bg-black/80 border border-white/15 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-neocyan transition-colors"
+                    >
+                        <option value="QRIS (Bedul stundet)">QRIS</option>
+                        <option value="DANA 1 (085773065994)">DANA 1</option>
+                        <option value="DANA 2 (083146990750)">DANA 2</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-cyber text-[10px] uppercase tracking-wider text-gray-400 mb-1.5">Nominal Transfer (Rp)</label>
+                    <input 
+                        id="payAmountInput" 
+                        type="text" 
+                        inputmode="numeric"
+                        oninput="updateReceiptPreview()"
+                        placeholder="Contoh: 100.000" 
+                        class="w-full bg-black/80 border border-white/15 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white placeholder-gray-600 focus:outline-none focus:border-neocyan transition-colors"
+                    >
+                </div>
+
+                <div>
+                    <label class="block font-cyber text-[10px] uppercase tracking-wider text-gray-400 mb-1.5">Catatan / Order</label>
+                    <input 
+                        id="payOrderInput" 
+                        type="text" 
+                        oninput="updateReceiptPreview()"
+                        placeholder="Contoh: Order Jasa / Item" 
+                        class="w-full bg-black/80 border border-white/15 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white placeholder-gray-600 focus:outline-none focus:border-neocyan transition-colors"
+                    >
+                </div>
+            </div>
+
+            <!-- Live Pratinjau Struk Konfirmasi -->
+            <div class="mb-4 bg-black/85 border border-white/10 rounded-2xl p-3.5">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-cyber text-[10px] uppercase tracking-widest text-neocyan">PRATINJAU STRUK KONFIRMASI</span>
+                    <span class="text-[10px] font-mono text-gray-500">AUTO-GENERATED</span>
+                </div>
+                <pre id="receiptPreviewBox" class="text-[11px] sm:text-xs font-mono text-gray-300 whitespace-pre-wrap leading-relaxed select-all"></pre>
+            </div>
+
+            <button 
+                onclick="copyConfirmationFormat()" 
+                class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blood via-voidpurple to-indigo-600 hover:brightness-110 text-white font-cyber font-bold text-xs sm:text-sm tracking-wider uppercase shadow-[0_0_25px_rgba(147,51,234,0.35)] transition-all flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.99]"
+            >
+                <i class="fa-solid fa-copy"></i>
+                <span>SALIN FORMAT KONFIRMASI</span>
+            </button>
+        </section>
+
+        <!-- FOOTER EKSKLUSIF -->
+        <footer class="text-center border-t border-white/10 pt-6 space-y-2">
+            <div class="inline-flex items-center gap-2 text-xs font-cyber font-bold tracking-widest text-gray-300">
+                <span class="w-2 h-2 rounded-full bg-blood"></span>
+                <span>DEVELOPER¹ BEDUL STUNDET &bull; OFFICIAL PAYMENT SYSTEM</span>
+                <span class="w-2 h-2 rounded-full bg-neocyan"></span>
+            </div>
+            <p class="text-[11px] text-gray-500">
+                Selalu pastikan nama penerima & nomor tujuan sesuai sebelum mengirim dana.
+            </p>
+        </footer>
+    </div>
+
+    <!-- MODAL FULLSCREEN ZOOM QRIS (Latar Putih Bersih di Sekitar QR agar Kamera HP Mudah Scan) -->
+    <div id="qrisZoomModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+        <div class="relative bg-abyss border-2 border-blood/70 rounded-3xl p-4 sm:p-5 max-w-sm w-full shadow-[0_0_50px_rgba(255,18,61,0.45)]">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blood animate-ping"></span>
+                    <span class="font-cyber text-xs sm:text-sm font-bold text-white tracking-wider">SCAN QRIS RESMI</span>
+                </div>
+                <button 
+                    onclick="closeQrisModal()" 
+                    class="w-9 h-9 rounded-xl bg-white/10 hover:bg-blood text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Bingkai Putih Terang Maksimal untuk Kemudahan Scan Kamera HP -->
+            <div class="bg-white rounded-2xl p-4 shadow-inner mb-4">
+                <img 
+                    src="https://files.catbox.moe/cwo418.jpeg" 
+                    alt="QRIS Bedul stundet Fullscreen" 
+                    class="w-full h-auto rounded-lg"
+                >
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button 
+                    onclick="downloadQris()" 
+                    class="py-3 px-3 rounded-xl bg-gradient-to-r from-blood to-rose-600 text-white font-cyber font-bold text-xs flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                >
+                    <i class="fa-solid fa-download"></i> DOWNLOAD QR
+                </button>
+                <button 
+                    onclick="closeQrisModal()" 
+                    class="py-3 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-cyber font-bold text-xs cursor-pointer active:scale-95"
+                >
+                    TUTUP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-sm px-4"></div>
+
+    <!-- BANNER / OVERLAY NEON AUTO-UNLOCK MUSIK (Muncul otomatis jika browser HP menahan autoplay sebelum sentuhan) -->
+    <div 
+        id="musicUnlockBanner" 
+        onclick="unlockAndPlayBgm()"
+        class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden w-[92%] max-w-md cursor-pointer transition-all duration-300"
+    >
+        <div class="relative overflow-hidden rounded-2xl p-[1.5px] bg-gradient-to-r from-blood via-voidpurple to-neocyan shadow-[0_0_35px_rgba(255,18,61,0.55)]">
+            <div class="bg-[#090912]/95 backdrop-blur-xl rounded-[14.5px] px-4 py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blood to-voidpurple flex items-center justify-center text-white text-base shrink-0 shadow-[0_0_18px_rgba(255,18,61,0.6)] animate-pulse">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </div>
+                    <div>
+                        <p class="font-cyber text-[11px] sm:text-xs font-black text-white tracking-wider uppercase leading-snug">
+                            TAP LAYAR UNTUK AKTIFKAN MUSIK & MASUK PORTAL
+                        </p>
+                        <p class="text-[10px] font-tech font-bold text-neocyan uppercase tracking-wider mt-0.5">
+                            AUDIO SYSTEM READY &bull; FULL VOLUME
+                        </p>
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-blood/25 border border-blood/60 font-cyber text-[10px] font-bold text-white shrink-0 animate-bounce">
+                    PLAY
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================
+        // 1. WEB AUDIO API SYNTHESIZER & BGM AUTOPLAY ENGINE
+        // =========================================================
+        let soundEnabled = true;
+        let audioCtx = null;
+        let userExplicitlyPausedBgm = false;
+        let bgmUnlockListenersActive = false;
+
+        function updateBgmUI(isPlaying) {
+            const label = document.getElementById('bgmLabel');
+            const eq = document.getElementById('eqVisualizer');
+            const btn = document.getElementById('bgmToggleBtn');
+            const banner = document.getElementById('musicUnlockBanner');
+
+            if (isPlaying && banner) {
+                banner.classList.add('hidden');
+            }
+
+            if (!label || !eq || !btn) return;
+
+            if (isPlaying) {
+                label.textContent = 'MUSIK ON';
+                label.classList.remove('text-gray-400');
+                label.classList.add('text-emerald-400');
+                eq.classList.add('eq-playing');
+                btn.classList.add('border-emerald-400/70', 'shadow-[0_0_18px_rgba(52,211,153,0.35)]');
+            } else {
+                label.textContent = 'MUSIK OFF';
+                label.classList.remove('text-emerald-400');
+                label.classList.add('text-gray-400');
+                eq.classList.remove('eq-playing');
+                btn.classList.remove('border-emerald-400/70', 'shadow-[0_0_18px_rgba(52,211,153,0.35)]');
+            }
+        }
+
+        function showMusicUnlockBanner() {
+            if (userExplicitlyPausedBgm) return;
+            const banner = document.getElementById('musicUnlockBanner');
+            if (banner) {
+                banner.classList.remove('hidden');
+            }
+        }
+
+        function attachGlobalUnlockListeners() {
+            if (bgmUnlockListenersActive) return;
+            bgmUnlockListenersActive = true;
+
+            const events = ['touchstart', 'touchend', 'pointerdown', 'mousedown', 'click', 'keydown', 'scroll'];
+            const onFirstGesture = () => {
+                if (userExplicitlyPausedBgm) {
+                    cleanupListeners();
+                    return;
+                }
+                const bgm = document.getElementById('bgmAudio');
+                if (bgm) {
+                    bgm.muted = false;
+                    bgm.volume = 1.0;
+                    bgm.play()
+                        .then(() => {
+                            updateBgmUI(true);
+                            cleanupListeners();
+                        })
+                        .catch(() => {
+                            // Tetap pertahankan listener jika browser butuh gestur berikutnya
+                        });
+                }
+            };
+
+            function cleanupListeners() {
+                events.forEach(evt => {
+                    window.removeEventListener(evt, onFirstGesture, true);
+                    document.removeEventListener(evt, onFirstGesture, true);
+                });
+                bgmUnlockListenersActive = false;
+            }
+
+            events.forEach(evt => {
+                window.addEventListener(evt, onFirstGesture, { capture: true, passive: true });
+                document.addEventListener(evt, onFirstGesture, { capture: true, passive: true });
+            });
+        }
+
+        function startBgmNow() {
+            if (userExplicitlyPausedBgm) return;
+            const bgm = document.getElementById('bgmAudio');
+            if (!bgm) return;
+
+            bgm.muted = false;
+            bgm.volume = 1.0;
+
+            if (!bgm.paused) {
+                updateBgmUI(true);
+                return;
+            }
+
+            const playPromise = bgm.play();
+            if (playPromise !== undefined) {
+                playPromise
+                    .then(() => {
+                        updateBgmUI(true);
+                    })
+                    .catch(() => {
+                        updateBgmUI(false);
+                        showMusicUnlockBanner();
+                        attachGlobalUnlockListeners();
+                    });
+            }
+        }
+
+        function unlockAndPlayBgm() {
+            userExplicitlyPausedBgm = false;
+            const bgm = document.getElementById('bgmAudio');
+            if (!bgm) return;
+
+            bgm.muted = false;
+            bgm.volume = 1.0;
+            bgm.play()
+                .then(() => {
+                    updateBgmUI(true);
+                    showToast('🎵 Musik BEDUL STUNDET aktif!', 'cyan');
+                })
+                .catch(() => {
+                    showToast('Tap tombol MUSIK di atas untuk memutar audio', 'purple');
+                });
+        }
+
+        function setupBgmEngine() {
+            const bgm = document.getElementById('bgmAudio');
+            if (!bgm) return;
+
+            bgm.addEventListener('play', () => updateBgmUI(true));
+            bgm.addEventListener('playing', () => updateBgmUI(true));
+            bgm.addEventListener('pause', () => updateBgmUI(false));
+            bgm.addEventListener('canplaythrough', () => startBgmNow());
+
+            startBgmNow();
+        }
+
+        function toggleBgm() {
+            const bgm = document.getElementById('bgmAudio');
+            if (!bgm) return;
+
+            if (bgm.paused) {
+                userExplicitlyPausedBgm = false;
+                bgm.muted = false;
+                bgm.volume = 1.0;
+                bgm.play()
+                    .then(() => {
+                        updateBgmUI(true);
+                        showToast('🎵 BGM BEDUL STUNDET diputar', 'cyan');
+                    })
+                    .catch(() => {
+                        showToast('Tap sekali lagi untuk memutar musik', 'purple');
+                    });
+            } else {
+                userExplicitlyPausedBgm = true;
+                bgm.pause();
+                updateBgmUI(false);
+                const banner = document.getElementById('musicUnlockBanner');
+                if (banner) banner.classList.add('hidden');
+                playCyberSound('click');
+                showToast('Musik latar dijeda', 'purple');
+            }
+        }
+
+        // Panggil langsung saat DOM siap
+        document.addEventListener('DOMContentLoaded', setupBgmEngine);
+// ... existing code ... -->
+        // Start FX, Receipt Preview, BGM & Video on window load
+        window.onload = function () {
+            ensureVideoPlayback();
+            startBgmNow();
+            updateReceiptPreview();
+            initEmbers();
+            loopFx();
+        };
+    </script>
+</body>
+</html>
